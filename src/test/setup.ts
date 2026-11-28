@@ -15,3 +15,6 @@ Object.defineProperty(window, 'matchMedia', {
     dispatchEvent: () => false,
   }),
 });
+
+// jsdom has no WebGL; pages that check for it should take their fallback path quietly.
+Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null, writable: true });

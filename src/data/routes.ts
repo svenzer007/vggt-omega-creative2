@@ -56,7 +56,7 @@ export const routes: readonly RouteMeta[] = [
     label: 'Robotics Applications',
     shortLabel: 'Robotics',
     title: 'Robotics Applications · VGGT-Ω Explorer',
-    description: 'Where geometric representations can support robot perception.',
+    description: 'Interactive showcases of where VGGT-Ω could help robots.',
     icon: Bot,
   },
 ];

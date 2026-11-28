@@ -45,8 +45,29 @@ Each page is an independent component under `src/pages`. Shared navigation, foot
 - No model inference or backend
 - No image upload or processing
 - No classical SfM implementation
-- No Three.js or live point-cloud rendering
 - No benchmark claims beyond verified research sources
+- Three.js is used only on the Robotics page (lazy-loaded), for simulated showcases
+
+## Robotics page
+
+`#/robotics` opens with four full-width 3D showcases, each with a scripted play-through,
+a scrubbable timeline and a toggle that compares a baseline with VGGT-Ω:
+
+| Showcase | Robot | Shows |
+|---|---|---|
+| Grasping what depth cameras miss | Franka Emika Panda, RealSense D435i | Depth holes on glass and metal vs. reconstruction from wrist-camera RGB |
+| Learning a task from a human video | Franka Emika Panda | Rigid SfM smearing a moving hand vs. 4D reconstruction, then a robot replay |
+| Crossing a crowded concourse | Boston Dynamics Spot | A rigid map full of ghost obstacles vs. a motion-aware map and A* plan |
+| Inspecting a spinning wind turbine | Skydio X2 | Hover with little parallax, a smeared rotor vs. per-frame blades |
+
+Below them, twelve smaller interactive cards (filterable, expandable), the paper's LIBERO
+results (Table 3) and the practical limits. Every scene is a simulation of what the
+model's outputs would look like; the model never runs in the browser. Paper figures cite
+their section; other numbers are marked illustrative.
+
+- Code: `src/features/robotics/` (`stage/` play-through UI, `three/` 3D scenes, `gallery/` cards, `math/` kinematics, gait, planning and sampling with unit tests)
+- Robot models: `public/models/` from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), licences in `public/models/licenses/`
+- Rebuilding the models: `scripts/robot-models/README.md`
 
 The lab is designed around genuine precomputed VGGT-Ω outputs as the first future functional baseline. Live inference remains optional.
 

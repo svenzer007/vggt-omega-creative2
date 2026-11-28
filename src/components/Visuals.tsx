@@ -153,18 +153,3 @@ export function LabViewerVisual() {
     </div>
   );
 }
-
-export function RoboticsFlowVisual() {
-  const items = ['Multi-view images', 'Geometric representation', 'Task-specific system', 'Robot action'];
-  return (
-    <div className="robotics-flow" role="img" aria-label="Images flow through geometric reconstruction into a separate downstream task system before any robot action">
-      {items.map((item, index) => (
-        <div className={`robotics-flow-item flow-${index}`} key={item}>
-          <span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong>
-          {index < items.length - 1 && <i aria-hidden="true">→</i>}
-        </div>
-      ))}
-      <p>Geometry informs downstream systems; it does not replace localization, planning, control, or safety.</p>
-    </div>
-  );
-}

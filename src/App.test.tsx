@@ -15,7 +15,7 @@ describe('site routes', () => {
     ['#/inside-vggt-omega', /A learned model for multi-view geometry/i],
     ['#/outputs', /Turning predictions into a 3D scene/i],
     ['#/lab', /Inspecting a reconstruction from every angle/i],
-    ['#/robotics', /Geometry as an input to robot perception/i],
+    ['#/robotics', /What a robot could do with VGGT-Ω/i],
   ] as const;
 
   it.each(pages)('renders %s', async (hash, heading) => {
@@ -35,7 +35,7 @@ describe('site routes', () => {
   it('navigates without reloading and supports the brand home link', async () => {
     window.location.hash = '#/robotics';
     render(<App />);
-    await screen.findByRole('heading', { name: /Geometry as an input/i });
+    await screen.findByRole('heading', { level: 1, name: /What a robot could do/i });
     fireEvent.click(screen.getByRole('link', { name: /VGGT Omega Explorer, Home/i }));
     expect(await screen.findByRole('heading', { name: /From images to 3D/i })).toBeInTheDocument();
   });

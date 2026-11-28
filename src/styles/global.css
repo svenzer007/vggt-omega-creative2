@@ -165,7 +165,7 @@ h1 em { color: var(--blue); font-weight: 450; }
 .placeholder-copy ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .placeholder-copy li { position: relative; padding-left: 17px; color: #bec7da; font-size: .75rem; }
 .placeholder-copy li::before { position: absolute; top: .45em; left: 0; width: 6px; height: 6px; content: ""; border-radius: 50%; background: var(--blue); }
-.step-placeholder, .token-placeholder, .scenario-placeholder, .inspector-placeholder { position: relative; z-index: 1; }
+.step-placeholder, .token-placeholder, .inspector-placeholder { position: relative; z-index: 1; }
 .step-placeholder { display: flex; align-items: center; gap: 11px; }
 .step-placeholder i { width: 28px; height: 28px; border: 1px solid #4b587c; border-radius: 50%; background: #141d34; }
 .step-placeholder i.active { border-color: var(--blue); background: var(--blue); box-shadow: 0 0 22px rgba(131, 216, 255, .25); }
@@ -178,10 +178,6 @@ h1 em { color: var(--blue); font-weight: 450; }
 .inspector-placeholder::after { right: 0; left: 0; top: 50%; height: 1px; }
 .inspector-placeholder span { position: absolute; z-index: 2; top: 36px; left: 58px; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 15px var(--coral); }
 .inspector-placeholder b { position: absolute; top: 40px; left: 67px; width: 120px; border-top: 1px dashed var(--coral); transform: rotate(-18deg); transform-origin: left; }
-.scenario-placeholder { width: 190px; height: 130px; }
-.scenario-placeholder span { position: absolute; width: 43px; height: 43px; border: 1px solid #59678e; border-radius: 9px; background: #141d34; }
-.scenario-placeholder span:nth-child(1) { top: 42px; left: 0; }.scenario-placeholder span:nth-child(2) { top: 0; right: 0; }.scenario-placeholder span:nth-child(3) { right: 0; bottom: 0; }
-.scenario-placeholder b { position: absolute; top: 60px; left: 75px; width: 24px; height: 24px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 20px rgba(159, 140, 255, .5); }
 
 .architecture-svg { min-width: 760px; padding: 30px; }
 .output-strip { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(13, 19, 34, .74); padding: 28px; }
@@ -228,11 +224,6 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .scope-note { display: flex; gap: 13px; margin-top: 14px; border: 1px solid rgba(255, 130, 112, .2); border-radius: 10px; background: rgba(255, 130, 112, .055); padding: 15px; color: var(--coral); }
 .scope-note svg { flex: none; }.scope-note p { margin: 0; color: #c2b5bd; font-size: .75rem; line-height: 1.6; }.scope-note strong { color: #ffd2cc; }
 
-.robotics-flow { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 60px 5% 78px; }
-.robotics-flow-item { position: relative; min-height: 116px; display: grid; align-content: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; background: #11192d; padding: 18px; }
-.robotics-flow-item span { color: var(--blue); font: 700 .59rem ui-monospace, monospace; }.robotics-flow-item strong { font-size: .77rem; line-height: 1.4; }.robotics-flow-item i { position: absolute; top: 44px; right: -20px; z-index: 2; color: var(--quiet); font-style: normal; }
-.flow-1 { border-color: rgba(159, 140, 255, .48); background: rgba(159, 140, 255, .09); }.flow-1 span { color: var(--violet); }.flow-3 { opacity: .72; }
-.robotics-flow > p { position: absolute; align-self: end; justify-self: center; margin: 0 4% 18px; color: var(--quiet); font-size: .67rem; text-align: center; }
 
 .site-footer { border-top: 1px solid var(--line-soft); background: rgba(7, 10, 18, .78); }
 .footer-inner { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; padding: 42px 0 28px; }
@@ -260,7 +251,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .page-hero.has-visual { grid-template-columns: 1fr; min-height: 0; }.hero-visual { max-width: 680px; }.hero-actions { margin-top: 20px; }
   .three-card-grid { grid-template-columns: 1fr 1fr; }.pipeline-visual { grid-template-columns: 1fr 1fr; }.pipeline-arrow { display: none; }
   .workspace-grid { grid-template-columns: 1fr; }.upload-panel { border-top: 1px solid var(--line-soft); border-left: 0; }.lab-viewer { min-height: 470px; }
-  .footer-links { grid-template-columns: repeat(3, 1fr); }.robotics-flow { grid-template-columns: 1fr 1fr; }.robotics-flow-item i { display: none; }
+  .footer-links { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 620px) {
@@ -272,7 +263,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .research-figure figcaption { grid-template-columns: 1fr; gap: 7px; }.figure-canvas { min-height: 220px; }.approach-map { grid-template-columns: 1fr; padding: 28px; }.approach-map > div { min-height: 110px; }.pipeline-visual { grid-template-columns: 1fr 1fr; padding: 35px 18px; }.pipeline-node { width: 72px; height: 72px; }
   .placeholder-panel { grid-template-columns: 1fr; }.placeholder-visual { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line-soft); }.placeholder-copy { padding: 27px 22px; }
   .output-strip, .coordinate-chain { grid-template-columns: 1fr; }.output-strip > i, .coordinate-chain > i { transform: rotate(90deg); justify-self: center; }.architecture-svg { min-width: 660px; margin-left: 230px; }.geometry-svg { min-width: 590px; margin-left: 100px; }
-  .lab-toolbar { align-items: flex-start; flex-direction: column; }.toolbar-actions { width: 100%; overflow-x: auto; }.lab-viewer { min-height: 400px; }.point-cluster { left: 10%; }.upload-panel { padding: 24px; }.robotics-flow { grid-template-columns: 1fr; padding: 35px 20px 90px; }.robotics-flow > p { margin-inline: 15px; }
+  .lab-toolbar { align-items: flex-start; flex-direction: column; }.toolbar-actions { width: 100%; overflow-x: auto; }.lab-viewer { min-height: 400px; }.point-cluster { left: 10%; }.upload-panel { padding: 24px; }
   .footer-links { grid-template-columns: 1fr 1fr; }.footer-bottom { flex-direction: column; }.footer-statement { align-items: center; }
 }
 
