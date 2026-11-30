@@ -1,6 +1,9 @@
 import { ArrowDownUp, BrainCircuit, Camera, Database, Layers3, Network } from 'lucide-react';
-import { ContentSection, InfoCard, PageContainer, PageHeader, PlaceholderPanel, ResearchFigure } from '../components/PageElements';
+import { ContentSection, InfoCard, PageContainer, PageHeader, ResearchFigure } from '../components/PageElements';
 import { ArchitectureVisual } from '../components/Visuals';
+import { ArchitectureExplorer } from '../features/inside-vggt/ArchitectureExplorer';
+import { AttentionExplorer } from '../features/inside-vggt/AttentionExplorer';
+import { EvidenceCharts } from '../features/inside-vggt/EvidenceCharts';
 
 export default function InsideVGGTOmegaPage() {
   return (
@@ -19,7 +22,7 @@ export default function InsideVGGTOmegaPage() {
       >
         <ResearchFigure
           title="Simplified VGGT-Ω information flow"
-          caption="This educational figure emphasizes the roles of view tokens, register-based exchange, and shared prediction. It is not a literal layer-by-layer network diagram."
+          caption="This educational figure emphasizes the roles of view tokens, register-based exchange, and shared prediction. The interactive diagram below follows the paper block by block."
           label="Architecture overview"
         >
           <ArchitectureVisual />
@@ -50,6 +53,24 @@ export default function InsideVGGTOmegaPage() {
       </ContentSection>
 
       <ContentSection
+        id="architecture"
+        eyebrow="Interactive architecture"
+        title="Follow the frames through the network"
+        intro="Click any block to see what it does, the numbers behind it, how it connects to classical SfM, and where its output goes in a robot. Switch to the training view or the comparison with VGGT, or press play for a narrated walkthrough."
+      >
+        <ArchitectureExplorer />
+      </ContentSection>
+
+      <ContentSection
+        id="attention"
+        eyebrow="Information exchange"
+        title="Who talks to whom?"
+        intro="The backbone moves information between frames, which is how VGGT-Ω recovers multi-view geometry without explicit feature matching. Choose an attention type, then click a token to see which tokens it attends to. Three frames are shown with a few tokens each; the real model has hundreds of image tokens and 16 registers per frame."
+      >
+        <AttentionExplorer />
+      </ContentSection>
+
+      <ContentSection
         eyebrow="Prediction targets"
         title="Why cameras and depth are a compact reconstruction interface"
         intro="Camera parameters describe how each view was formed, while depth assigns a distance to image pixels. Together they can be used to back-project image observations into 3D, relate views, and construct point-based geometry."
@@ -63,14 +84,13 @@ export default function InsideVGGTOmegaPage() {
         </div>
       </ContentSection>
 
-      <ContentSection eyebrow="Future demonstration" title="Inspect the architecture as a live information system">
-        <PlaceholderPanel
-          title="Interactive architecture diagram"
-          description="A future version will connect the published architecture to animated token flow, view exchange, and output heads without hiding the distinction between illustration and implementation."
-          items={['Trace one view through the shared representation', 'Compare local tokens with register-mediated context', 'Reveal the outputs associated with each view']}
-        >
-          <div className="token-placeholder"><i /><i /><b /><i /><i /><b /><i /></div>
-        </PlaceholderPanel>
+      <ContentSection
+        id="evidence"
+        eyebrow="Experimental evidence"
+        title="Do these design choices help?"
+        intro="Numbers from the paper’s ablations and benchmarks. Each chart pairs a design choice with what changed when the authors removed or swapped it."
+      >
+        <EvidenceCharts />
       </ContentSection>
     </PageContainer>
   );
