@@ -1,6 +1,17 @@
-import { Combine, Crosshair, Focus, Gauge, GitCompareArrows, Orbit } from 'lucide-react';
-import { ContentSection, InfoCard, PageContainer, PageHeader, PlaceholderPanel, ResearchFigure } from '../components/PageElements';
+import { AlertTriangle, Aperture, Combine, Focus, Gauge, GitCompareArrows, Orbit } from 'lucide-react';
+import { ActionLink, ContentSection, InfoCard, PageContainer, PageHeader, ResearchFigure } from '../components/PageElements';
 import { SfMPipelineVisual } from '../components/Visuals';
+import { SfMWalkthrough } from '../features/sfm/SfMWalkthrough';
+
+const limitations = [
+  ['Geometric ambiguity', 'Insufficient parallax', 'Nearly co-located views produce almost parallel rays, so depth becomes physically weakly constrained.'],
+  ['Missing evidence', 'Weak image overlap', 'Without shared observations, separate views cannot be connected into one reconstruction component.'],
+  ['Appearance failure', 'Textureless or repetitive regions', 'Local evidence may be absent or may look alike in many locations, making correspondence unreliable.'],
+  ['Data association', 'Incorrect correspondences', 'A false match links different physical points and can corrupt pose estimation, triangulation, and refinement.'],
+  ['Scene assumption', 'Independent motion', 'Moving objects violate the static-scene relationship used by a classical geometric reconstruction.'],
+  ['Gauge freedom', 'Scale ambiguity', 'Monocular images recover structure only up to an overall scale unless a metric reference is available.'],
+  ['Computation', 'Iterative cost', 'Robust estimation and bundle adjustment repeatedly revisit cameras, landmarks, and observations.'],
+] as const;
 
 export default function StructureFromMotionPage() {
   return (
@@ -8,67 +19,55 @@ export default function StructureFromMotionPage() {
       <PageHeader
         eyebrow="Foundations · Structure from Motion"
         title={<>Recovering <em>motion</em> and structure together</>}
-        intro="Structure from Motion (SfM) estimates a scene’s 3D structure and the cameras that observed it from a collection of overlapping images. Neither is known at the start: camera motion explains how projections change, while shared scene points constrain that motion."
+        intro="Structure from Motion (SfM) estimates a scene’s 3D structure and the cameras that observed it from overlapping images. Camera motion explains how projections change, while shared scene points constrain that motion."
         meta="Images → correspondences → cameras → sparse geometry → refinement"
       />
 
       <ContentSection
         eyebrow="Classical pipeline"
         title="A reconstruction assembled through geometric constraints"
-        intro="A traditional system turns local image evidence into a globally consistent reconstruction through several distinct stages. Each stage produces information—and uncertainty—for the next."
+        intro="A traditional system turns local image evidence into a globally consistent reconstruction through distinct stages. Mature systems revisit estimates, reject inconsistent observations, and refine cameras and points repeatedly."
       >
-        <ResearchFigure
-          title="The classical SfM chain"
-          caption="The stages are shown linearly for clarity, although mature systems revisit estimates, reject inconsistent observations, and refine cameras and points repeatedly."
-          label="Pipeline overview"
-        >
+        <ResearchFigure title="The classical SfM chain" caption="The linear presentation is a teaching aid; practical systems loop between matching, geometric verification, registration, triangulation, and optimization." label="Pipeline overview">
           <SfMPipelineVisual />
         </ResearchFigure>
       </ContentSection>
 
-      <ContentSection eyebrow="Step by step" title="From image measurements to a common coordinate frame">
+      <ContentSection eyebrow="Connected walkthrough" title="Carry one synthetic scene through six SfM stages" intro="Every panel below uses one shared deterministic scene. Image measurements come from valid pinhole projection; triangulation and point refinement are computed in the browser. Known teaching poses are never presented as estimated results.">
+        <SfMWalkthrough />
+      </ContentSection>
+
+      <ContentSection eyebrow="What each stage contributes" title="From image evidence to a common coordinate frame">
         <div className="two-card-grid">
-          <InfoCard icon={Focus} title="1. Detect and describe features" label="Local evidence">
-            <p>Distinctive image locations are described so the same physical point can be recognized despite changes in viewpoint, scale, or illumination.</p>
-          </InfoCard>
-          <InfoCard icon={Combine} title="2. Match observations" label="Across images" accent="violet">
-            <p>Candidate correspondences connect the views. Robust estimation is essential because repeated textures, moving objects, and weak appearance can produce false matches.</p>
-          </InfoCard>
-          <InfoCard icon={Orbit} title="3. Estimate camera poses" label="Motion">
-            <p>Multi-view geometry constrains relative camera orientation and translation. These estimates place views into a shared reconstruction frame.</p>
-          </InfoCard>
-          <InfoCard icon={Crosshair} title="4. Triangulate points" label="Structure" accent="coral">
-            <p>Rays from corresponding pixels are intersected to estimate 3D landmarks. Wide, accurate baselines generally constrain depth better than nearly identical views.</p>
-          </InfoCard>
-          <InfoCard icon={Gauge} title="5. Bundle adjustment" label="Joint refinement" accent="green">
-            <p>Cameras and points are optimized together so projected 3D landmarks agree with their measured image locations across all views.</p>
-          </InfoCard>
-          <InfoCard icon={GitCompareArrows} title="6. Validate consistency" label="Quality">
-            <p>Reprojection error, track support, and geometric checks reveal which observations agree with the reconstruction and which should be rejected.</p>
-          </InfoCard>
+          <InfoCard icon={Focus} title="Detect and describe" label="Local evidence"><p>Distinctive image locations are represented so repeated physical points can be proposed across changes in viewpoint or appearance.</p></InfoCard>
+          <InfoCard icon={Combine} title="Match and verify" label="Across images" accent="violet"><p>Candidate correspondences form tracks. Robust geometric checks are needed because similar texture and moving content create false matches.</p></InfoCard>
+          <InfoCard icon={Orbit} title="Estimate cameras" label="Motion"><p>Multi-view constraints recover relative orientation and translation direction, placing registered views in a shared reconstruction frame.</p></InfoCard>
+          <InfoCard icon={Aperture} title="Triangulate landmarks" label="Structure" accent="coral"><p>Back-projected rays from corresponding pixels constrain 3D points. Baseline, measurement accuracy, and scene depth govern stability.</p></InfoCard>
+          <InfoCard icon={Gauge} title="Bundle adjustment" label="Joint refinement" accent="green"><p>Cameras and landmarks are jointly adjusted so their projections agree with observed image measurements across the view graph.</p></InfoCard>
+          <InfoCard icon={GitCompareArrows} title="Validate consistency" label="Quality"><p>Reprojection residuals, track support, and cheirality checks expose observations that disagree with the current reconstruction.</p></InfoCard>
         </div>
       </ContentSection>
 
-      <ContentSection
-        eyebrow="Two perspectives"
-        title="Classical optimization and learned reconstruction"
-        intro="Classical SfM exposes explicit intermediate steps and can refine a scene until its image measurements agree. Feed-forward models learn patterns of multi-view geometry from data and can predict reconstruction quantities directly. Their assumptions, failure modes, and computational tradeoffs are different."
-      >
-        <div className="comparison-grid">
-          <article><span>Classical SfM</span><h3>Explicit geometry and iterative refinement</h3><p>Builds feature tracks, estimates cameras, triangulates points, and optimizes a reprojection objective. Performance depends strongly on match quality and scene conditions.</p></article>
-          <article><span>Learning-based</span><h3>Predictions shaped by training data</h3><p>Uses a learned representation to exchange information across views and predict geometric outputs. Generalization and calibration must be evaluated rather than assumed.</p></article>
+      <ContentSection eyebrow="Where classical SfM struggles" title="Some failures come from physics; others from the pipeline" intro="No implementation can recover information the views do not constrain. Other failures arise because correspondence, robustness, or optimization did not find the correct geometric explanation.">
+        <div className="sfm-limitations">
+          {limitations.map(([kind, title, text]) => <article className="sfm-limitation" key={title}><span>{kind}</span><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </ContentSection>
 
-      <ContentSection eyebrow="Future demonstration" title="A step-through reconstruction workspace">
-        <PlaceholderPanel
-          title="Interactive SfM pipeline"
-          description="A future version will let visitors reveal how observations propagate from images into poses, triangulated points, and a refined reconstruction."
-          items={['Inspect feature tracks across views', 'Compare initial and refined camera poses', 'See how outliers change the solution']}
-        >
-          <div className="step-placeholder"><i className="active" /><i /><i /><i /><i /></div>
-        </PlaceholderPanel>
+      <ContentSection eyebrow="The learned alternative" title="From an explicit pipeline to feed-forward predictions">
+        <div className="sfm-transition">
+          <div>
+            <blockquote>“Classical SfM reconstructs geometry through explicit correspondences, camera estimation, triangulation, and optimization. Can a learned model predict the same geometric quantities directly from images?”</blockquote>
+            <p>VGGT and VGGT-Ω offer feed-forward alternatives, while their camera and depth outputs remain interpretable through the projection geometry used in this walkthrough.</p>
+          </div>
+          <div className="sfm-transition-actions">
+            <ActionLink to="/inside-vggt-omega">Continue to Inside VGGT-Ω</ActionLink>
+            <ActionLink to="/outputs" secondary>Inspect pixel-to-3D outputs</ActionLink>
+          </div>
+        </div>
       </ContentSection>
+
+      <div className="scope-note"><AlertTriangle size={20} aria-hidden="true" /><p><strong>Scope of the demonstration:</strong> it does not implement feature detection, essential-matrix estimation, RANSAC, PnP, or full joint bundle adjustment. Those algorithms are described where relevant, but the controlled synthetic setup keeps the implemented geometry inspectable and reliable.</p></div>
     </PageContainer>
   );
 }
