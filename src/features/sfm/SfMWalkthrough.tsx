@@ -14,6 +14,12 @@ import {
   type Vec2,
   type Vec3,
 } from './geometry';
+import {
+  buildTeachingRoomGuides,
+  buildTeachingSceneObjects,
+  type TeachingRoomGuide,
+  type TeachingSceneObject,
+} from './sceneIllustration';
 import './sfm.css';
 
 const stages = [
@@ -70,6 +76,10 @@ function rayEnd(camera: CameraModel, pixel: Vec2): Vec3 {
   ];
 }
 
+function projectedPoints(camera: CameraModel, points: readonly Vec3[]): string {
+  return points.map((point) => projectPoint(camera, point).join(',')).join(' ');
+}
+
 function ImageObservationPanel({
   camera,
   landmarks,
@@ -80,6 +90,8 @@ function ImageObservationPanel({
   matchMode,
   estimate,
   locked,
+  sceneObjects,
+  roomGuides,
 }: {
   camera: CameraModel;
   landmarks: readonly Landmark[];
@@ -90,20 +102,41 @@ function ImageObservationPanel({
   matchMode: 'markers' | 'features';
   estimate?: Vec3;
   locked: boolean;
+  sceneObjects: readonly TeachingSceneObject[];
+  roomGuides: readonly TeachingRoomGuide[];
 }) {
   const panelObservations = observations.filter((observation) => observation.cameraId === camera.id);
   const reprojected = estimate ? projectPoint(camera, estimate) : undefined;
   return (
     <article className={`sfm-image-panel${locked ? ' is-locked' : ''}`} aria-label={`${camera.label} simulated image`}>
-      <header><span>{camera.id}</span><strong>{camera.label}</strong><small>{locked ? 'introduced at Stage 5' : 'simulated RGB observation'}</small></header>
-      <svg viewBox="0 0 480 300" role="img" aria-label={`${camera.label} with projected synthetic landmarks`}>
+      <header><span>{camera.id}</span><strong>{camera.label}</strong><small>{locked ? 'introduced at Stage 5' : 'synthetic teaching view'}</small></header>
+      <svg viewBox="0 0 480 300" role="img" aria-label={`${camera.label} teaching illustration with projected scene objects and landmarks`}>
         <defs>
           <linearGradient id={`room-${camera.id}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#18233b" /><stop offset="1" stopColor="#0a101d" /></linearGradient>
         </defs>
         <rect width="480" height="300" fill={`url(#room-${camera.id})`} />
-        <path d="M0 230 158 163 480 207V300H0ZM72 38h132v94H72zM292 52h116v120H292z" fill="none" stroke="#33415f" strokeWidth="2" />
-        <path d="M0 230h480M158 163v137M292 172l-22 128M408 172l44 128" fill="none" stroke="#26334f" />
-        <circle cx="350" cy="104" r="34" fill="none" stroke="#253b58" strokeWidth="5" />
+        <g className="sfm-view-guides" aria-hidden="true">
+          {roomGuides.map((guide, index) => <polyline key={index} points={projectedPoints(camera, guide)} />)}
+        </g>
+        <g className="sfm-scene-objects">
+          {sceneObjects.map((object) => {
+            const label = projectPoint(camera, object.labelPosition);
+            const labelX = label[0] + object.labelOffset[0];
+            const labelY = label[1] + object.labelOffset[1];
+            const labelWidth = object.label.length * 6.2 + 12;
+            return (
+              <g className={`sfm-scene-object object-${object.id}`} key={object.id}>
+                <title>{object.label}; {object.landmarkId} marks its {landmarks.find((item) => item.id === object.landmarkId)?.label.toLowerCase()}</title>
+                {object.polygons.map((polygon, index) => <polygon key={`fill-${index}`} points={projectedPoints(camera, polygon)} />)}
+                {object.lines.map((line, index) => <polyline key={`line-${index}`} points={projectedPoints(camera, line)} />)}
+                <g className="sfm-object-label" transform={`translate(${labelX} ${labelY})`}>
+                  <rect x="0" y="-13" width={labelWidth} height="17" rx="4" />
+                  <text x="6" y="0">{object.label}</text>
+                </g>
+              </g>
+            );
+          })}
+        </g>
         {!locked && panelObservations.map((observation) => {
           const landmark = landmarks.find((item) => item.id === observation.landmarkId)!;
           const active = selectedId === landmark.id;
@@ -144,7 +177,7 @@ function ImageObservationPanel({
             <circle cx={reprojected[0]} cy={reprojected[1]} r="6" />
           </g>
         )}
-        <text x="16" y="282" className="sfm-image-label">SYNTHETIC PINHOLE VIEW · 480 × 300</text>
+        <text x="16" y="286" className="sfm-image-label">SYNTHETIC TEACHING ILLUSTRATION · NOT A PHOTOGRAPH</text>
       </svg>
     </article>
   );
@@ -226,6 +259,8 @@ function GeometryPanel({
 
 export function SfMWalkthrough() {
   const scene = useMemo(() => createSyntheticScene(), []);
+  const sceneObjects = useMemo(() => buildTeachingSceneObjects(scene), [scene]);
+  const roomGuides = useMemo(() => buildTeachingRoomGuides(), []);
   const [stage, setStage] = useState(0);
   const [selectedId, setSelectedId] = useState('P1');
   const [matchMode, setMatchMode] = useState<'markers' | 'features'>('markers');
@@ -317,8 +352,20 @@ export function SfMWalkthrough() {
             matchMode={matchMode}
             estimate={stage >= 5 ? refined.get(selectedId) : undefined}
             locked={index === 2 && stage < 4}
+            sceneObjects={sceneObjects}
+            roomGuides={roomGuides}
           />
         ))}
+      </div>
+
+      <div className="sfm-view-legend" aria-label="Synthetic camera view legend">
+        <div className="sfm-view-legend-items">
+          <span><i className="object-key" />named scene object</span>
+          <span><i className="landmark-key" />projected landmark</span>
+          <span><i className="selected-key" />selected observation</span>
+          <span><i className="guide-key" />camera-view background guide</span>
+        </div>
+        <p>The same synthetic 3D objects are projected through each known pinhole camera. These panels are teaching illustrations—not photographs and not VGGT-Ω predictions.</p>
       </div>
 
       <div className="sfm-analysis-grid">

@@ -17,6 +17,10 @@ npm run dev
 
 Vite prints the local address, normally `http://localhost:5173/`. The site uses hash routes, so each section can be refreshed and shared on static hosting.
 
+The production build is configured for the repository path `/vggt-omega-creative2/`.
+After `npm run build`, preview it at the URL printed by `npm run preview` (normally
+`http://localhost:4173/vggt-omega-creative2/`).
+
 ## Checks
 
 ```bash
@@ -26,6 +30,31 @@ npm test
 npm run build
 npm run preview
 ```
+
+## GitHub Pages deployment
+
+The production site is expected at:
+
+**https://svenzer007.github.io/vggt-omega-creative2/**
+
+Deployment is defined in `.github/workflows/deploy.yml`. Every push to `main`—or a
+manual run from the Actions tab—uses Node.js 22, installs the locked dependencies with
+`npm ci`, runs the project checks, builds the Vite application, uploads `dist/`, and
+deploys it with GitHub's official Pages actions.
+
+One-time repository setup:
+
+1. Open **Settings → Pages** in the GitHub repository.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push the deployment workflow and application changes to `main`.
+4. Follow the **Deploy website to GitHub Pages** run in the Actions tab.
+5. Open the deployment URL above after the workflow succeeds.
+
+`vite.config.ts` uses `/vggt-omega-creative2/` as its base path. `HashRouter` keeps all
+six routes compatible with static hosting, while runtime audio, model, reconstruction,
+depth, confidence, point-cloud, video, and scene-metadata paths are built from
+`import.meta.env.BASE_URL`. The downloadable lab build script is imported through Vite,
+so it is emitted into the production assets directory as well.
 
 ## Sections and ownership
 

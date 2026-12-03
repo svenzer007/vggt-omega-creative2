@@ -5,6 +5,16 @@ import { SfMWalkthrough } from './SfMWalkthrough';
 afterEach(cleanup);
 
 describe('SfM walkthrough', () => {
+  it('labels the shared teaching scene and explains its visual encoding', () => {
+    render(<SfMWalkthrough />);
+    ['Window', 'Shelf', 'Lamp', 'Table', 'Poster', 'Plant', 'Chair'].forEach((label) => {
+      expect(screen.getAllByText(label).length).toBeGreaterThan(1);
+    });
+    expect(screen.getByText(/same synthetic 3D objects are projected/i)).toBeInTheDocument();
+    expect(screen.getByText(/not photographs and not VGGT-Ω predictions/i)).toBeInTheDocument();
+    expect(screen.getByText(/camera-view background guide/i)).toBeInTheDocument();
+  });
+
   it('moves through stages and resets all teaching controls', () => {
     render(<SfMWalkthrough />);
     expect(screen.getByRole('heading', { name: /Observe the same scene/i })).toBeInTheDocument();
