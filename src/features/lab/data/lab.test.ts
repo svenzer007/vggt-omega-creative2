@@ -1,9 +1,9 @@
 import { Matrix4, Quaternion, Vector3 } from 'three';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ceilingY } from '../viewer/ceiling';
 import { FrameClock } from './clock';
 import { pickPoint } from './pick';
-import { camerasFrom, decodeDepth, roomExtent, type LoadedScene, type SceneMeta } from './scene';
+import { camerasFrom, decodeDepth, fetchBytes, roomExtent, type LoadedScene, type SceneMeta } from './scene';
 import { frameAt, framePosition, nearestFrame, poseAt } from './timeline';
 
 function frame(t: number, c2w: Matrix4) {
@@ -119,5 +119,26 @@ describe('frame clock', () => {
     expect(seen).toEqual([1.5]);
     expect(clock.pos).toBe(2);
     expect(clock.playing).toBe(true);
+  });
+});
+
+describe('fetching points.bin', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('reads a gzip-served file whose Content-Length is smaller than the decoded bytes', async () => {
+    // GitHub Pages reports the compressed length; the stream then yields the full decoded data.
+    const decoded = new Uint8Array(30 * 12).map((_, i) => i % 251);
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(decoded.slice(0, 200));
+        controller.enqueue(decoded.slice(200));
+        controller.close();
+      },
+    });
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(body, { headers: { 'content-length': '300', 'content-encoding': 'gzip' } }))));
+    const progress: number[] = [];
+    const buffer = await fetchBytes('points.bin', decoded.length, (k) => progress.push(k));
+    expect(new Uint8Array(buffer)).toEqual(decoded);
+    expect(progress.at(-1)).toBe(1);
   });
 });

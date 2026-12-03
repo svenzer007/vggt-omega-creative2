@@ -117,21 +117,30 @@ export function decodeDepth(meta: SceneMeta, byte: number): number {
   return Math.exp(lo + (byte / 255) * (hi - lo)) * meta.scale;
 }
 
-/** Fetches bytes and reports progress (0–1) when the server sends a length. */
-async function fetchBytes(url: string, onProgress?: (k: number) => void): Promise<ArrayBuffer> {
+/**
+ * Fetches bytes, reporting progress against `expectedBytes` (the decoded size from scene.json).
+ * Content-Length can't size the buffer: hosts such as GitHub Pages gzip the file, so the header
+ * gives the compressed size while the stream yields the larger decompressed bytes.
+ */
+export async function fetchBytes(url: string, expectedBytes: number, onProgress?: (k: number) => void): Promise<ArrayBuffer> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  const total = Number(res.headers.get('content-length')) || 0;
-  if (!res.body || !total || !onProgress) return res.arrayBuffer();
+  if (!res.body || !onProgress) return res.arrayBuffer();
   const reader = res.body.getReader();
-  const out = new Uint8Array(total);
+  const chunks: Uint8Array[] = [];
   let got = 0;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    out.set(value, got);
+    chunks.push(value);
     got += value.length;
-    onProgress(Math.min(1, got / total));
+    if (expectedBytes > 0) onProgress(Math.min(1, got / expectedBytes));
+  }
+  const out = new Uint8Array(got);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.length;
   }
   return out.buffer;
 }
@@ -141,7 +150,7 @@ export async function loadScene(id: string, onProgress?: (k: number) => void): P
   const res = await fetch(`${base}scene.json`);
   if (!res.ok) throw new Error(`scene.json: HTTP ${res.status}`);
   const meta = (await res.json()) as SceneMeta;
-  const buffer = await fetchBytes(base + meta.points.file, onProgress);
+  const buffer = await fetchBytes(base + meta.points.file, meta.points.count * meta.points.stride, onProgress);
   const count = Math.floor(buffer.byteLength / meta.points.stride);
   const cameras = camerasFrom(meta);
   return { meta, base, buffer, count, cameras, ...roomExtent(meta, buffer, count) };
