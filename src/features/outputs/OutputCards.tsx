@@ -19,19 +19,19 @@ interface Card {
 
 const CARDS: readonly Card[] = [
   { icon: Aperture, title: 'Camera intrinsics',
-    plain: 'The camera’s lens settings: how zoomed in it is, and where the centre of the picture is.', status: 'derived', accent: 'blue', visual: 'K',
+    plain: 'The camera’s lens settings: how zoomed in it is, and where the center of the picture is.', status: 'derived', accent: 'blue', visual: 'K',
     what: 'How the camera maps 3D to pixels: focal lengths fₓ, f_y and principal point (cₓ, c_y), packed into K.',
-    read: 'VGGT-Ω predicts two field-of-view angles per image. The official code turns them into fₓ = (W/2)/tan(FoV_w/2), and places the principal point at the image centre rather than predicting it.',
+    read: 'VGGT-Ω predicts two field-of-view angles per image. The official code turns them into fₓ = (W/2)/tan(FoV_w/2), and places the principal point at the image center rather than predicting it.',
     robot: 'Needed to turn pixels into real-world measurements: no K, no 3D.' },
   { icon: Camera, title: 'Camera extrinsics (poses)',
     plain: 'Where each photo was taken from, and which way the camera was pointing.', status: 'predicted', accent: 'violet', visual: 'pose',
     what: 'Each camera’s rotation (a quaternion) and translation, relative to the first image.',
-    read: 'Predicted as 4 + 3 numbers per frame. In the code [R | t] is camera-from-world (OpenCV axes), so the camera sits at C = −Rᵀt. Scale is relative, not metres.',
+    read: 'Predicted as 4 + 3 numbers per frame. In the code [R | t] is camera-from-world (OpenCV axes), so the camera sits at C = −Rᵀt. Scale is relative, not meters.',
     robot: 'Localization: where the robot was, and which way it faced, for each image.' },
   { icon: Gauge, title: 'Depth map',
     plain: 'How far away the surface behind each pixel is.', status: 'predicted', accent: 'coral', visual: 'depth',
     what: 'A distance for every pixel, from the camera to the surface it sees.',
-    read: 'Shown as a colour map: warm = near, dark blue = far. One per input image, at the model’s working resolution.',
+    read: 'Shown as a color map: warm = near, dark blue = far. One per input image, at the model’s working resolution.',
     robot: 'Obstacle avoidance and free-space detection in front of the robot.' },
   { icon: ScanLine, title: 'Point map',
     plain: 'Every pixel turned into a dot in 3D space. All the dots together make a 3D model of the scene.', status: 'derived', accent: 'green', visual: 'points',
@@ -45,7 +45,7 @@ const CARDS: readonly Card[] = [
     robot: 'Decide which geometry to trust before it goes into the map.' },
   { icon: Boxes, title: 'Scene tokens (registers)',
     plain: 'A compact summary of the whole scene that other AI models, such as robot policies, can read.', status: 'feature', accent: 'violet', visual: 'tokens',
-    what: 'The code also returns camera_and_register_tokens: per frame, 1 camera token and 16 register tokens that summarise the scene.',
+    what: 'The code also returns camera_and_register_tokens: per frame, 1 camera token and 16 register tokens that summarize the scene.',
     read: 'Not geometry: compact learned features. A text-aligned checkpoint additionally returns a text-alignment embedding.',
     robot: 'In the paper, frozen register tokens fed to a robot policy (OpenVLA-OFT) raised LIBERO success from 97.1% to 98.5%.' },
 ];
@@ -117,7 +117,7 @@ export function OutputsAtAGlance() {
 
 export function NotProduced() {
   const items = [
-    ['Metric scale', 'Scale is normalised in training: outputs are relative, not metres.'],
+    ['Metric scale', 'Scale is normalized in training: outputs are relative, not meters.'],
     ['Point tracks', 'VGGT’s tracking head was removed in VGGT-Ω.'],
     ['Motion masks', 'Dynamic scenes get depth + cameras only; no masks or dynamic point maps.'],
     ['Lens distortion', 'The camera has no distortion terms, so undistort fisheye images first.'],

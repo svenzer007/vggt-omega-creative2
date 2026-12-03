@@ -138,7 +138,7 @@ export function ShowcaseStage() {
       <div className="stage-overlay">
         <header className="stage-top">
           <div className="stage-heading">
-            <p className="eyebrow">Robotics applications · simulated showcases</p>
+            <p className="eyebrow">Applications · Robotics, simulated</p>
             <h1 id="stage-title">What a robot could do with <em>VGGT-Ω</em></h1>
           </div>
           <div className="stage-tabs" role="tablist" aria-label="Showcases" onKeyDown={onTabKey}>
@@ -213,7 +213,7 @@ export function ShowcaseStage() {
         </div>
         {interacted && (
           <button type="button" className="stage-recenter" onClick={() => { setRecenter((n) => n + 1); setInteracted(false); }}>
-            <Crosshair size={14} aria-hidden="true" />Re-centre view
+            <Crosshair size={14} aria-hidden="true" />Re-center view
           </button>
         )}
 

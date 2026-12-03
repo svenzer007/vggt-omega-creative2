@@ -61,7 +61,7 @@ export function LiberoPanel() {
 const LIMITS = [
   { icon: Clock, title: 'Speed on the robot', problem: 'The paper reports only large-batch GPU runtimes, not latency on embedded hardware.', fix: 'Use the 200M–1B variants, short frame windows, or the register-attention-only variant; or offload to a ground station.' },
   { icon: Waves, title: 'Not a streaming model', problem: 'It processes a set of frames at once instead of updating as each frame arrives.', fix: 'Reconstruct sliding windows and align them, as follow-up SLAM work did with VGGT.' },
-  { icon: Ruler, title: 'No real-world scale', problem: 'Geometry comes without units; a metric-scale output was only tested in preliminary experiments.', fix: 'Take scale from joint encoders, wheel odometry, an IMU or one depth reading, ideally as an extra input during fine-tuning.' },
+  { icon: Ruler, title: 'No real-world scale', problem: 'Geometry comes without units; a metric-scale output was only tested in preliminary experiments.', fix: 'Take scale from joint encoders, wheel odometry, an IMU, or one depth reading, ideally as an extra input during fine-tuning.' },
   { icon: Crosshair, title: 'Precision', problem: 'In well-conditioned scenes, bundle adjustment still estimates cameras more precisely.', fix: 'Use VGGT-Ω as the starting point and refine with bundle adjustment.' },
   { icon: Layers, title: 'No point tracks', problem: 'VGGT-Ω dropped VGGT’s tracking head, so it does not output point tracks.', fix: 'Pair it with a separate tracker, or train a new head (5–10K iterations, per the authors).' },
 ] as const;

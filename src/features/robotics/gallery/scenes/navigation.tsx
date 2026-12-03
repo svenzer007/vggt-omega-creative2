@@ -39,7 +39,7 @@ export function OdometryScene({ expanded }: SceneProps) {
     else {
       if (!lostAt) lostAt = classical[classical.length - 1] ?? p;
       if (si > TURN_END) {
-        // Re-initialised after the turn with a wrong heading and scale.
+        // Re-initialized after the turn with a wrong heading and scale.
         const v = { x: p.x - J.x, y: p.y - J.y };
         const e = 0.42; const k = 0.78;
         classical.push({ x: lostAt.x + (v.x * Math.cos(e) - v.y * Math.sin(e)) * k, y: lostAt.y + (v.x * Math.sin(e) + v.y * Math.cos(e)) * k });
@@ -86,7 +86,7 @@ export function OdometryScene({ expanded }: SceneProps) {
   );
 }
 
-// ---------------------------------------------------------------- 6. relocalisation from tokens
+// ---------------------------------------------------------------- 6. relocalization from tokens
 
 const ROOMS = [
   { name: 'Lab A', x: 22, y: 22 }, { name: 'Lab B', x: 102, y: 22 }, { name: 'Store', x: 182, y: 22 },
@@ -116,7 +116,7 @@ export function RelocScene({ expanded }: SceneProps) {
 
   return (
     <MiniFrame
-      label="Relocalising from scene tokens"
+      label="Relocalizing from scene tokens"
       hint="Drag the lost robot anywhere. Its scene token is compared with the token stored for each place."
       svgRef={ref}
       handlers={handlers}

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 /*
  * All technical content for the "Inside VGGT-Ω" interactive diagram.
  * Source: Wang et al., "VGGT-Ω", CVPR 2026 (paper + supplement).
- * Anything not stated in the paper is flagged in a `note` (⚠) or labelled "our arithmetic / our derivation".
+ * Anything not stated in the paper is flagged in a `note` (⚠) or labeled "our arithmetic / our derivation".
  */
 
 export type Accent = 'blue' | 'violet' | 'coral' | 'green' | 'teal' | 'amber' | 'quiet' | 'indigo';
@@ -37,10 +37,10 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     tag: 'Start here', accent: 'violet', title: 'Click any block',
     body: (
       <>
-        <p>This diagram follows one batch of frames through VGGT-Ω, from pixels to camera poses and depth, and then into a robot’s localization, mapping and planning stack.</p>
+        <p>This diagram follows one batch of frames through VGGT-Ω, from pixels to camera poses and depth, and then into a robot’s localization, mapping, and planning stack.</p>
         <ul>
           <li><strong>Architecture</strong>: the inference path.</li>
-          <li><strong>Training view</strong>: losses, data and self-supervision.</li>
+          <li><strong>Training view</strong>: losses, data, and self-supervision.</li>
           <li><strong>What changed vs VGGT</strong>: the paper’s innovations, highlighted.</li>
         </ul>
         <p>Press <strong>Play</strong> for a narrated walkthrough.</p>
@@ -56,7 +56,7 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
   },
   patch: {
     tag: 'Encoder', accent: 'blue', title: 'Patch embedding (ViT, DINOv3 init)',
-    body: <p>Each image is split into <strong>16×16-pixel patches</strong>, and each patch becomes one token vector. The backbone is initialised from <strong>DINOv3</strong>, a self-supervised vision model, so it already understands visual features before it learns any 3D.</p>,
+    body: <p>Each image is split into <strong>16×16-pixel patches</strong>, and each patch becomes one token vector. The backbone is initialized from <strong>DINOv3</strong>, a self-supervised vision model, so it already understands visual features before it learns any 3D.</p>,
     paper: ['512×336 input → 32×21 = 672 image tokens per frame (our arithmetic)', '16-px patches give ~25% fewer tokens than VGGT’s 14-px patches, the main source of the speedup', 'Training from scratch reaches similar results but needs 4–8× more iterations'],
     course: 'The feature-extraction stage of the pipeline, except the features are dense learned embeddings instead of SIFT keypoints.',
   },
@@ -87,7 +87,7 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     tag: 'Attention', accent: 'indigo', title: 'Frame attention',
     body: (
       <>
-        <p>Self-attention <strong>within a single frame</strong>: the image tokens, camera token and registers of one image attend to each other. This is per-image understanding: surfaces, edges and monocular depth cues.</p>
+        <p>Self-attention <strong>within a single frame</strong>: the image tokens, camera token, and registers of one image attend to each other. This is per-image understanding: surfaces, edges, and monocular depth cues.</p>
         <p>It has a second job too. After a register layer, frame attention is how <strong>image tokens receive the information</strong> the registers gathered from other frames.</p>
       </>
     ),
@@ -104,7 +104,7 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     body: (
       <>
         <p>In these layers, <strong>“self-attention is restricted to the registers of all frames”</strong>. Only the 16 registers per frame talk across frames. Image and camera tokens skip this layer and pick up the shared information in the next frame-attention layer.</p>
-        <p>The registers act as a <strong>bottleneck</strong>: each frame summarises itself into its registers, the registers exchange information globally, and the summary is passed back to the image tokens.</p>
+        <p>The registers act as a <strong>bottleneck</strong>: each frame summarizes itself into its registers, the registers exchange information globally, and the summary is passed back to the image tokens.</p>
       </>
     ),
     paper: ['25% of global layers replaced: no measurable accuracy drop', 'Saves ~23% backbone training FLOPs and ~16% memory', 'Point error 0.071 (global only) → 0.073 (25% register)', 'Replacing all layers cuts FLOPs to ~6%, but accuracy suffers', 'Inference: 20–25% speedup from register layers'],
@@ -134,12 +134,12 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     body: (
       <>
         <p>The paper defines each camera as <strong>“the concatenation of the rotation quaternion qᵢ ∈ ℝ⁴, the translation vector tᵢ ∈ ℝ³, and the field of view fᵢ ∈ ℝ²”</strong>.</p>
-        <p>Rotation and translation are the <strong>extrinsics</strong>, relative to frame 1. The two FoV values, with the principal point at the image centre, define the <strong>intrinsics</strong>.</p>
+        <p>Rotation and translation are the <strong>extrinsics</strong>, relative to frame 1. The two FoV values, with the principal point at the image center, define the <strong>intrinsics</strong>.</p>
       </>
     ),
     formula: 'f_x = (W/2) / tan(FoV_x/2),  f_y = (H/2) / tan(FoV_y/2),  c = (W/2, H/2)',
-    note: <>This focal-length formula is the standard pinhole relation (our derivation); the paper does not write it out. Ground-truth scale is normalised by the mean distance of 3D points to the origin, so translation is <strong>not metric</strong>.</>,
-    robot: 'This gives the robot its trajectory (localization). Metric scale has to come from another source, such as an IMU, wheel odometry or a known object size.',
+    note: <>This focal-length formula is the standard pinhole relation (our derivation); the paper does not write it out. Ground-truth scale is normalized by the mean distance of 3D points to the origin, so translation is <strong>not metric</strong>.</>,
+    robot: 'This gives the robot its trajectory (localization). Metric scale has to come from another source, such as an IMU, wheel odometry, or a known object size.',
   },
   depthout: {
     tag: 'Output', accent: 'coral', title: 'Depth map + confidence',
@@ -164,7 +164,7 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     tag: 'Beyond geometry', accent: 'violet', title: 'Registers as scene features',
     body: (
       <>
-        <p>Because registers summarise the whole scene, the paper reuses them outside reconstruction:</p>
+        <p>Because registers summarize the whole scene, the paper reuses them outside reconstruction:</p>
         <ul>
           <li><strong>Robot manipulation</strong>: frozen VGGT-Ω scene tokens fed into OpenVLA-OFT raise LIBERO average success from <strong>97.1% to 98.5%</strong>.</li>
           <li><strong>Language alignment</strong>: registers aligned with text through a contrastive loss, with no reported loss of geometric quality.</li>
@@ -183,8 +183,8 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
         <li><strong>Manipulation</strong>: 3D points and register features feed grasping or policies.</li>
       </ul>
     ),
-    note: 'The paper notes that bundle adjustment is still more precise in well-conditioned settings and that feed-forward output can initialise it. A practical robot stack could use VGGT-Ω as a fast front end and BA or SLAM as a back end.',
-    robot: 'This mapping to robot modules is our team’s framing. The paper itself demonstrates the VLA result and suggests BA initialisation.',
+    note: 'The paper notes that bundle adjustment is still more precise in well-conditioned settings and that feed-forward output can initialize it. A practical robot stack could use VGGT-Ω as a fast front end and BA or SLAM as a back end.',
+    robot: 'This mapping to robot modules is our team’s framing. The paper itself demonstrates the VLA result and suggests BA initialization.',
   },
   data: {
     tag: 'Training', accent: 'amber', title: 'Training data and annotation',
@@ -201,7 +201,7 @@ export const DETAILS: Record<NodeId, NodeDetail> = {
     tag: 'Training', accent: 'amber', title: 'Self-supervised teacher–student',
     body: (
       <>
-        <p>Starting from the supervised checkpoint, a <strong>student</strong> (trained by gradients) and a <strong>teacher</strong> (an exponential moving average of the student) see differently augmented versions of the same unlabeled video: colour jitter, blur, 90° rotations, patch masking, and <strong>frame reordering</strong>, which changes the reference frame.</p>
+        <p>Starting from the supervised checkpoint, a <strong>student</strong> (trained by gradients) and a <strong>teacher</strong> (an exponential moving average of the student) see differently augmented versions of the same unlabeled video: color jitter, blur, 90° rotations, patch masking, and <strong>frame reordering</strong>, which changes the reference frame.</p>
         <p>The student learns to match the teacher’s features and predictions, with the camera and depth heads <strong>frozen</strong> to prevent collapse.</p>
       </>
     ),
@@ -223,12 +223,12 @@ export interface FlowStep {
 export const FLOW_STEPS: readonly FlowStep[] = [
   { nodes: ['input'], edges: [], caption: 'N frames enter. Frame 1 is the reference that defines the world coordinate frame.',
     narration: 'A robot’s camera captures a set of images. VGGT-Omega takes any number of them at once, from static or dynamic scenes. The first frame is the reference: every pose and depth the model predicts is expressed in that first camera’s coordinate frame.' },
-  { nodes: ['patch'], edges: ['e1'], caption: 'Each image is cut into 16×16 patches and encoded by the DINOv3-initialised ViT.',
+  { nodes: ['patch'], edges: ['e1'], caption: 'Each image is cut into 16×16 patches and encoded by the DINOv3-initialized ViT.',
     narration: 'Each image is cut into sixteen by sixteen pixel patches, and each patch becomes a token. The encoder starts from DINOv3, a self-supervised vision model, so it already understands visual features before it learns anything about 3D.' },
   { nodes: ['tokens'], edges: ['e2'], caption: 'Each frame gets its image tokens, plus 1 camera token and 16 registers.',
     narration: 'Every frame contributes its image tokens, plus one camera token and sixteen register tokens. The camera token will become this frame’s pose and field of view. The registers are a compact summary of the scene that the frames use to share information.' },
   { nodes: ['frameattn'], edges: ['e3'], caption: 'Frame attention: each image reasons about itself.',
-    narration: 'Inside the backbone, frame attention lets the tokens of one image talk only to each other. This is single-image reasoning: surfaces, edges and depth cues within one view.' },
+    narration: 'Inside the backbone, frame attention lets the tokens of one image talk only to each other. This is single-image reasoning: surfaces, edges, and depth cues within one view.' },
   { nodes: ['globalattn', 'regattn'], edges: [], caption: 'Cross-frame layer: global attention (all tokens) or register attention (registers only).',
     narration: 'Next comes a cross-frame layer. In most of these layers, global attention connects every token in every frame. In one quarter of them, only the registers talk across frames. That bottleneck saves about twenty-three percent of the backbone’s training compute, with almost no loss in accuracy.' },
   { nodes: ['backbone'], edges: [], caption: 'Steps 4–5 repeat L times. Features from four layers are passed to the heads.',
@@ -241,8 +241,8 @@ export const FLOW_STEPS: readonly FlowStep[] = [
     narration: '3D points are not predicted directly. Each pixel is lifted into 3D using its depth and the camera intrinsics, then moved into the reference frame with the camera pose. This is the camera projection model, run in reverse.' },
   { nodes: ['vla'], edges: ['e11'], caption: 'Registers can also feed a robot policy as compact scene features.',
     narration: 'The registers are useful on their own. Fed into a vision-language-action robot policy, they raised the success rate on the LIBERO manipulation benchmark from ninety-seven point one to ninety-eight point five percent.' },
-  { nodes: ['robot'], edges: ['e10', 'e12'], caption: 'The robot uses the geometry for localization, mapping, planning and manipulation.',
-    narration: 'Finally, the geometry reaches the robot. Camera poses give localization, point maps build the map, and depth with confidence shows free space for planning and manipulation. For the highest precision, these outputs can also initialise bundle adjustment.' },
+  { nodes: ['robot'], edges: ['e10', 'e12'], caption: 'The robot uses the geometry for localization, mapping, planning, and manipulation.',
+    narration: 'Finally, the geometry reaches the robot. Camera poses give localization, point maps build the map, and depth with confidence shows free space for planning and manipulation. For the highest precision, these outputs can also initialize bundle adjustment.' },
 ];
 
 /* ---------- Evidence charts ---------- */

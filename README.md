@@ -1,10 +1,10 @@
 # VGGT-Ω Explorer
 
-An educational website for **NYU Graduate Robot Perception — Creative Component 2**.
+An educational website for **NYU Robot Perception**.
 
-**From Images to 3D: Exploring Structure from Motion with VGGT-Ω** introduces the Structure-from-Motion problem, presents the main ideas behind VGGT-Ω, connects its camera and depth predictions to 3D geometry, and establishes the interface for a future reconstruction lab.
+**From Images to 3D: Exploring Structure from Motion with VGGT-Ω** introduces the Structure-from-Motion problem, presents the main ideas behind VGGT-Ω, connects its camera and depth predictions to 3D geometry, lets visitors inspect real VGGT-Ω reconstructions of three rooms, and explores where the model could help robots.
 
-Version 1 is intentionally a foundation release. It includes complete educational layouts and polished visual scaffolds, but it does not run VGGT-Ω, upload images, estimate Structure from Motion, or render a real point cloud.
+The site is fully static: VGGT-Ω never runs in the browser or on a server. The lab shows outputs computed offline, and everything interactive (3D views, filters, the SfM walkthrough's triangulation) runs on the visitor's machine.
 
 ## Run locally
 
@@ -40,13 +40,13 @@ npm run preview
 
 Each page is an independent component under `src/pages`. Shared navigation, footer, content primitives, and figures live under `src/components`; route and source metadata live under `src/data`.
 
-## Version 1 capability boundary
+## Capability boundary
 
-- No model inference or backend
-- No image upload or processing
-- No classical SfM implementation
+- No model inference or backend: the lab shows outputs precomputed offline
+- No image or video upload or processing
+- The SfM walkthrough computes triangulation and point refinement on a synthetic scene; it does not implement feature detection, RANSAC, PnP or full bundle adjustment
 - No benchmark claims beyond verified research sources
-- Three.js is used only on the Robotics page (lazy-loaded), for simulated showcases
+- Three.js (through React Three Fiber) renders the 3D views on Understanding the Outputs, the 3D Lab and Robotics; each loads only when needed
 
 ## Robotics page
 
@@ -66,10 +66,42 @@ model's outputs would look like; the model never runs in the browser. Paper figu
 their section; other numbers are marked illustrative.
 
 - Code: `src/features/robotics/` (`stage/` play-through UI, `three/` 3D scenes, `gallery/` cards, `math/` kinematics, gait, planning and sampling with unit tests)
-- Robot models: `public/models/` from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), licences in `public/models/licenses/`
+- Robot models: `public/models/` from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), licenses in `public/models/licenses/`
 - Rebuilding the models: `scripts/robot-models/README.md`
 
-The lab is designed around genuine precomputed VGGT-Ω outputs as the first future functional baseline. Live inference remains optional.
+## 3D Reconstruction Lab
+
+`#/lab` shows real VGGT-Ω outputs for three phone videos (iPhone, 0.5× lens, 26–31 s each,
+filmed at head height): a home office, a bedroom and a robotics lab. Each was reconstructed
+offline from 40 frames with the official 1B-512 checkpoint.
+
+- **Explore in 3D**: orbit, zoom and pan the point cloud; color it by photo, depth,
+  confidence or time; filter by confidence, depth range, frame range and height (ceiling
+  cut); hide depth-edge points; change point size and density; show cameras, photos on
+  their image planes, the camera path and a floor grid; look through any frame's
+  estimated camera with the photo blended over the 3D view.
+- **Video ⇄ 3D**: the input video plays beside the reconstruction. The 3D side can chase
+  the estimated camera (with the video on its moving frustum), look through it, or orbit
+  freely; "Build up" adds each frame's points as the video reaches it.
+- **Frame inspector**: each frame's input, predicted depth and confidence; hover to read
+  values, click to place that pixel in 3D.
+
+Assets live in `public/lab/<scene>/` (about 16–18 MB per scene, 50 MB in total):
+`scene.json` (cameras, intrinsics, frame times, decoding info), `points.bin` (~0.89 M
+points, 12 bytes each), `frames/`, `depth/`, `conf/` (one image per frame), `video.mp4`
+(960 px H.264, audio and all metadata, including GPS, removed) and `poster.jpg`. The
+original `.MOV` files and the model weights are not in the repository (the checkpoint is
+gated under the FAIR Noncommercial Research License).
+
+The page offers the build script as a download (a static file, no backend). Rebuilding a
+scene needs a CUDA GPU with 8 GB or more, ffmpeg, PyTorch, the [official code](https://github.com/facebookresearch/vggt-omega) installed
+with `pip install -e`, and Hugging Face access to the gated checkpoint:
+
+```bash
+python scripts/lab/build_lab_scene.py --video "Place 1.MOV" --id place-1 --title "Home office" --frames 40 --workdir /tmp/lab-place1
+```
+
+- Code: `src/features/lab/` (`data/` loading, timeline and picking with unit tests, `viewer/` the three.js canvas, `panels/` the frame inspector)
 
 ## Research sources
 

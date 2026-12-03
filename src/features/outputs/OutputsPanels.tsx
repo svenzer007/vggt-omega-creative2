@@ -81,7 +81,7 @@ export function HeadlineResults() {
       </div>
       <div className="out-note-card out-results-note">
         <b>What these comparisons are, and aren’t</b>
-        <p>The baselines are learned feed-forward models (original VGGT, DA3, PI3, MapAnything, MonST3R) and one optimisation-based dynamic method (MegaSaM, which VGGT-Ω runs about 50× faster than, per the paper). There is no COLMAP / classical-SfM row in Tables 1–2. The main tables report cameras and depth; point-map error appears only in the ablations (see Tab 3). The authors also note that bundle adjustment remains more precise in well-conditioned settings, and that VGGT-Ω output can initialise it.</p>
+        <p>The baselines are learned feed-forward models (original VGGT, DA3, PI3, MapAnything, MonST3R) and one optimization-based dynamic method (MegaSaM, which VGGT-Ω runs about 50× faster than, per the paper). There is no COLMAP / classical-SfM row in Tables 1–2. The main tables report cameras and depth; point-map error appears only in the ablations (see Tab 3). The authors also note that bundle adjustment remains more precise in well-conditioned settings, and that VGGT-Ω output can initialize it.</p>
       </div>
     </>
   );

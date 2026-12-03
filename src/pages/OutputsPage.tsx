@@ -38,7 +38,7 @@ export default function OutputsPage() {
         id="inspector"
         eyebrow="Geometry in action"
         title="Click a pixel, follow it into 3D"
-        intro="Click any pixel in the image, depth or confidence map. The same pixel is marked on all three, every step of the formula is filled in with real numbers, and the 3D view highlights the ray from the camera to the point."
+        intro="Click any pixel in the image, depth, or confidence map. The same pixel is marked on all three, every step of the formula is filled in with real numbers, and the 3D view highlights the ray from the camera to the point."
       >
         <Inspector />
       </ContentSection>

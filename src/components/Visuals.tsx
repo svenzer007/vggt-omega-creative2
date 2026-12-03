@@ -1,4 +1,4 @@
-import { Camera, CircleDot, Image, Layers3, ScanLine } from 'lucide-react';
+import { Camera, CircleDot, Image, Layers3 } from 'lucide-react';
 
 const points = [
   [286, 54], [310, 63], [337, 50], [361, 71], [392, 57], [416, 88], [302, 92], [330, 107],
@@ -139,17 +139,5 @@ export function GeometryVisual() {
       <rect x="67" y="309" width="145" height="14" rx="7" fill="url(#depthMap)" />
       <text x="67" y="343" fill="#7f8baa" fontSize="10">NEAR</text><text x="180" y="343" fill="#7f8baa" fontSize="10">FAR</text>
     </svg>
-  );
-}
-
-export function LabViewerVisual() {
-  return (
-    <div className="lab-viewer" role="img" aria-label="Planned 3D viewer with a point cloud, coordinate axes, and estimated camera frustums">
-      <div className="viewer-grid" />
-      <div className="point-cluster cluster-one" /><div className="point-cluster cluster-two" /><div className="point-cluster cluster-three" />
-      <div className="viewer-camera camera-one" /><div className="viewer-camera camera-two" /><div className="viewer-camera camera-three" />
-      <div className="viewer-axis"><i /><i /><i /></div>
-      <div className="viewer-watermark"><ScanLine size={20} aria-hidden="true" /><span>3D viewer planned for a future version</span></div>
-    </div>
   );
 }

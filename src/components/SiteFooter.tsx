@@ -31,7 +31,6 @@ export function SiteFooter() {
           )}
         </div>
         <div className="footer-bottom">
-          <span>Creative Component 2 · Graduate Robot Perception</span>
           <Link to="/">Return home</Link>
         </div>
       </div>

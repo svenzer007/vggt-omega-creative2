@@ -62,12 +62,11 @@ describe('navigation and capability boundaries', () => {
     expect(button).toHaveFocus();
   });
 
-  it('keeps upload and viewer controls disabled in Version 1', async () => {
+  it('keeps video upload disabled in the lab', async () => {
     window.location.hash = '#/lab';
     render(<App />);
     await screen.findByRole('heading', { name: /Inspecting a reconstruction/i });
-    expect(screen.getByRole('button', { name: /Choose photographs/i })).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Orbit/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Upload a video/i })).toBeDisabled();
     expect(screen.queryByLabelText(/file/i)).not.toBeInTheDocument();
   });
 

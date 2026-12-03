@@ -6,8 +6,8 @@ import { HomeReconstructionJourney } from '../features/home/HomeReconstructionJo
 const learningPath = [
   { number: '01', title: 'Structure from Motion', text: 'Work through correspondences, known teaching poses, computed triangulation, and reprojection refinement.', status: 'Interactive walkthrough', to: '/structure-from-motion', icon: Aperture },
   { number: '02', title: 'Inside VGGT-Ω', text: 'Explore the learned architecture, token flow, attention patterns, training view, and paper evidence.', status: 'Interactive explainers', to: '/inside-vggt-omega', icon: Boxes },
-  { number: '03', title: 'Understanding the Outputs', text: 'Select a pixel and follow its depth, camera ray, world point, confidence, and cross-view checks.', status: 'Working pixel-to-3D inspector', to: '/outputs', icon: ScanLine },
-  { number: '04', title: '3D Reconstruction Lab', text: 'Preview the intended scene-level inspection workspace and the controls planned for real samples.', status: 'Interface foundation', to: '/lab', icon: Cuboid },
+  { number: '03', title: 'Understanding the Outputs', text: 'Select a pixel and follow its depth, camera ray, world point, confidence, and cross-view checks.', status: 'Pixel-to-3D inspector', to: '/outputs', icon: ScanLine },
+  { number: '04', title: '3D Reconstruction Lab', text: 'Orbit three rooms reconstructed by VGGT-Ω from phone videos, and replay each video beside its 3D result.', status: 'Real VGGT-Ω outputs', to: '/lab', icon: Cuboid },
   { number: '05', title: 'Robotics Applications', text: 'Explore simulated scenarios that connect geometric perception to downstream robotic tasks.', status: 'Interactive simulations', to: '/robotics', icon: Bot },
 ] as const;
 
@@ -15,7 +15,7 @@ export default function HomePage() {
   return (
     <PageContainer>
       <PageHeader
-        eyebrow="Creative Component 2 · Robot Perception"
+        eyebrow="Introduction · Robot Perception"
         title={<>From images to <em>3D.</em></>}
         intro="A photograph records color and appearance on a flat image plane. Recovering the cameras, depths, and scene structure that produced several such images is one of the central problems of geometric vision."
         meta="An educational exploration of Structure from Motion and VGGT-Ω"

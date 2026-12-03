@@ -11,10 +11,10 @@ const CM_PER_PX = 0.39;
 // ---------------------------------------------------------------- 1. policy: a bumped camera
 
 const CUP: Pt = { x: 205, y: 112 };
-const CENTRE: Pt = { x: 200, y: 125 };
+const CENTER: Pt = { x: 200, y: 125 };
 const R0: Pt = { x: 334, y: 66 };
 const L0: Pt = { x: 66, y: 66 };
-const aim = (p: Pt) => Math.atan2(CENTRE.y - p.y, CENTRE.x - p.x);
+const aim = (p: Pt) => Math.atan2(CENTER.y - p.y, CENTER.x - p.x);
 
 export function PolicyScene({ expanded }: SceneProps) {
   const [cam, setCam] = useState<Pt>({ x: 318, y: 92 });
@@ -224,14 +224,14 @@ export function NbvScene({ expanded }: SceneProps) {
     const th = Math.atan2(p.y - NBV_OBJ.y, p.x - NBV_OBJ.x);
     setCams((c) => (c.length >= 7 ? [...c.slice(1), th] : [...c, th]));
   });
-  const colour = (c: number) => (c > 0.7 ? 'var(--green)' : c > 0.4 ? '#ffc46b' : 'var(--coral)');
+  const color = (c: number) => (c > 0.7 ? 'var(--green)' : c > 0.4 ? '#ffc46b' : 'var(--coral)');
   const sp = { x: NBV_OBJ.x + Math.cos(suggest) * NBV_R, y: NBV_OBJ.y + Math.sin(suggest) * NBV_R };
   const mean = Math.round((conf.reduce((s, c) => s + c, 0) / conf.length) * 100);
 
   return (
     <MiniFrame
       label="Choosing the next view from confidence"
-      hint="Click around the object to add a camera. The coloured outline is the reconstruction’s confidence; the dashed camera marks the weakest side."
+      hint="Click around the object to add a camera. The colored outline is the reconstruction’s confidence; the dashed camera marks the weakest side."
       svgRef={ref}
       handlers={handlers}
       cursor="pointer"
@@ -247,7 +247,7 @@ export function NbvScene({ expanded }: SceneProps) {
       <path d={`M${boundary.map((b) => `${b.x.toFixed(1)},${b.y.toFixed(1)}`).join(' L')} Z`} className="mini-object" />
       {boundary.map((b, i) => {
         const nb = boundary[(i + 1) % n];
-        return <line key={i} x1={b.x} y1={b.y} x2={nb.x} y2={nb.y} stroke={colour(conf[i])} strokeWidth="5" strokeLinecap="round" />;
+        return <line key={i} x1={b.x} y1={b.y} x2={nb.x} y2={nb.y} stroke={color(conf[i])} strokeWidth="5" strokeLinecap="round" />;
       })}
       {cams.map((c, i) => <CamGlyph key={i} p={{ x: NBV_OBJ.x + Math.cos(c) * NBV_R, y: NBV_OBJ.y + Math.sin(c) * NBV_R }} a={c + Math.PI} size={12} />)}
       <g className="mini-suggest"><CamGlyph p={sp} a={suggest + Math.PI} size={13} className="mini-cam-ghost" /></g>

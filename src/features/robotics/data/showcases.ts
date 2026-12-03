@@ -62,7 +62,7 @@ export const SHOWCASES: readonly Showcase[] = [
       {
         at: 5.5,
         title: 'The wrist camera sweeps a short arc',
-        body: 'The arm moves its camera through a few viewpoints. Only the colour frames are kept: no depth, no calibration board.',
+        body: 'The arm moves its camera through a few viewpoints. Only the color frames are kept: no depth, no calibration board.',
         view: 'baseline',
         shot: { position: [1.3, 1.12, 1.2], target: [0.42, 0.28, 0] },
       },
@@ -76,7 +76,7 @@ export const SHOWCASES: readonly Showcase[] = [
       {
         at: 18.5,
         title: 'Scale comes from the arm itself',
-        body: 'VGGT-Ω’s geometry has no units. The joint encoders know exactly how far the camera moved between two frames, which converts it to metres.',
+        body: 'VGGT-Ω’s geometry has no units. The joint encoders know exactly how far the camera moved between two frames, which converts it to meters.',
         view: 'vggt',
         shot: { position: [0.95, 0.95, 1.05], target: [0.33, 0.42, 0] },
       },
@@ -105,7 +105,7 @@ export const SHOWCASES: readonly Showcase[] = [
       {
         at: 0,
         title: 'A person demonstrates the task',
-        body: 'Someone moves a cup onto a coaster while filming with a handheld phone. The phone, the hand and the cup are all moving.',
+        body: 'Someone moves a cup onto a coaster while filming with a handheld phone. The phone, the hand, and the cup are all moving.',
         view: 'vggt',
         shot: { position: [-1.05, 0.9, 0.95], target: [0.55, 0.16, 0.3] },
       },
@@ -155,7 +155,7 @@ export const SHOWCASES: readonly Showcase[] = [
       {
         at: 0,
         title: 'Spot maps a busy concourse',
-        body: 'Its cameras see pillars, benches and a stream of people. Structure is added to the map as it comes into view.',
+        body: 'Its cameras see pillars, benches, and a stream of people. Structure is added to the map as it comes into view.',
         view: 'vggt',
         shot: { position: [-15, 8.5, 12], target: [-6, 0, 0.5] },
       },

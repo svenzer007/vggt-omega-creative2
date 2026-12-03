@@ -177,7 +177,7 @@ function InspectorBody({ sample, error }: { sample: Sample; error: string | null
         <div className="out-viewer-card">
           <div className="out-viewer-bar">
             <span className="out-label"><Box size={14} aria-hidden="true" /> Point cloud from all {frames.length} frames · drag to orbit · scroll to zoom</span>
-            <div className="out-seg" role="group" aria-label="Colour the point cloud by">
+            <div className="out-seg" role="group" aria-label="Color the point cloud by">
               {(['rgb', 'depth', 'conf'] as const).map((m) => (
                 <button key={m} type="button" className={mode === m ? 'is-on' : ''} aria-pressed={mode === m} onClick={() => setMode(m)}>
                   {{ rgb: 'RGB', depth: 'Depth', conf: 'Confidence' }[m]}
@@ -207,7 +207,7 @@ function InspectorBody({ sample, error }: { sample: Sample; error: string | null
 
         <div className="out-chain" aria-live="polite">
           <div className="out-step s-pixel"><span>1 · Pixel</span><b>(u, v) = ({pick.u}, {pick.v})</b><small>in {f.label}</small></div>
-          <div className="out-step s-depth"><span>2 · Depth (predicted)</span><b>{sel.valid ? `d = ${n3(sel.d)}` : 'no valid depth here'}</b><small>relative units: scene scale is normalised, not metres</small></div>
+          <div className="out-step s-depth"><span>2 · Depth (predicted)</span><b>{sel.valid ? `d = ${n3(sel.d)}` : 'no valid depth here'}</b><small>relative units: scene scale is normalized, not meters</small></div>
           <div className="out-step s-conf"><span>3 · Confidence (predicted)</span><b>c = {Number.isFinite(sel.c) ? sel.c.toFixed(3) : '—'} · {Math.round(sel.pct)}th percentile</b><small>{sel.valid ? (kept ? 'kept at the current threshold' : 'hidden at the current threshold') : ''}</small></div>
           <div className="out-step s-ray"><span>4 · Viewing ray  K⁻¹[u, v, 1]ᵀ</span>
             <b>(({pick.u} − {n3(f.K.cx)}) / {n3(f.K.fx)}, ({pick.v} − {n3(f.K.cy)}) / {n3(f.K.fy)}, 1) = {v3(sel.ray)}</b>
@@ -247,7 +247,7 @@ function InspectorBody({ sample, error }: { sample: Sample; error: string | null
               </div>
             </div>
           )}
-          <div><span>Intrinsics K (principal point fixed at the image centre)</span>
+          <div><span>Intrinsics K (principal point fixed at the image center)</span>
             <code>[{n3(f.K.fx)}  0  {n3(f.K.cx)}]<br />[0  {n3(f.K.fy)}  {n3(f.K.cy)}]<br />[0  0  1]</code></div>
           <div><span>Extrinsics [R | t], camera-from-world</span>
             <code>{f.R.map((row, k) => <span key={k}>[{row.map(n3).join('  ')} | {n3(f.t[k])}]<br /></span>)}</code></div>

@@ -26,7 +26,7 @@ export interface Application {
 export const READINESS: Record<Readiness, { label: string; note: string }> = {
   paper: { label: 'Shown in the paper', note: 'Measured in simulation (LIBERO)' },
   near: { label: 'Near-term', note: 'Works offline, where speed does not matter' },
-  adapt: { label: 'Needs adaptation', note: 'Requires a new head, fine-tuning or a wrapper' },
+  adapt: { label: 'Needs adaptation', note: 'Requires a new head, fine-tuning, or a wrapper' },
   speculative: { label: 'Speculative', note: 'Plausible, with open safety or accuracy questions' },
 };
 
@@ -41,7 +41,7 @@ export const APPLICATIONS: readonly Application[] = [
     title: 'A 3D sense for robot policies',
     hook: 'The paper’s one robotics experiment: VGGT-Ω’s scene tokens, added to a vision-language-action policy, raised success on every LIBERO suite.',
     body: 'OpenVLA-OFT receives its usual image tokens plus VGGT-Ω’s registers. VGGT-Ω stays frozen; only the policy is trained. Because the model estimates the relative pose of every camera itself, the same idea could tolerate a camera that has been bumped or never calibrated.',
-    why: 'The registers summarise the whole multi-view scene in a handful of tokens, learned only from reconstruction.',
+    why: 'The registers summarize the whole multi-view scene in a handful of tokens, learned only from reconstruction.',
     gap: 'Shown in simulation only. The model may be too slow to run at every control step, so tokens could be refreshed at a lower rate.',
     stat: '98.5%',
     statLabel: 'LIBERO success, frozen scene tokens',
@@ -70,7 +70,7 @@ export const APPLICATIONS: readonly Application[] = [
     hook: 'Walk around a workcell with a phone and get a scene to train and test robot policies in simulation.',
     body: 'Poses and depth from VGGT-Ω seed a Gaussian-splat or mesh reconstruction, which is then placed in a simulator. Casual handheld video replaces a slow, brittle structure-from-motion step.',
     why: 'Fast, robust poses from unordered frames, up to about 1,250 frames in one pass.',
-    gap: 'Real-world scale needs a known object or a measurement, and splat optimisation still runs afterward.',
+    gap: 'Real-world scale needs a known object or a measurement, and splat optimization still runs afterward.',
     stat: '~1,250',
     statLabel: 'frames in one pass',
     statSource: 'Paper Sec. 4.2, Fig. 7',
@@ -108,8 +108,8 @@ export const APPLICATIONS: readonly Application[] = [
   {
     id: 'reloc',
     category: 'Navigation',
-    title: 'Where am I? Relocalising from scene tokens',
-    hook: 'A robot that has lost track of itself needs to recognise the place it is in.',
+    title: 'Where am I? Relocalizing from scene tokens',
+    hook: 'A robot that has lost track of itself needs to recognize the place it is in.',
     body: 'Use the registers as a compact descriptor of each place for loop closure, or feed a new image together with stored map images and read off its pose directly.',
     why: 'Registers aggregate the whole scene, and the paper shows they carry high-level, partly semantic information.',
     gap: 'They were not trained for retrieval; a contrastive fine-tune, like the paper’s language alignment, would be needed.',
@@ -165,7 +165,7 @@ export const APPLICATIONS: readonly Application[] = [
     id: 'fleet',
     category: 'Multi-robot',
     title: 'Merging maps across a fleet',
-    hook: 'A drone, a quadruped and a rover each map part of a site, each in its own coordinate frame.',
+    hook: 'A drone, a quadruped, and a rover each map part of a site, each in its own coordinate frame.',
     body: 'Feed images from all of them into one pass and every camera lands in one shared frame. Order does not matter, and per-image intrinsics mean mixed hardware is fine. The same works for a pile of unordered phone photos.',
     why: 'VGGT-Ω takes unordered images from different cameras and estimates each camera’s lens.',
     gap: 'The frame limit means subsampling large missions.',

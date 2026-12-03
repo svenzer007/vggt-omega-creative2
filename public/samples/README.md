@@ -1,7 +1,7 @@
 # Real VGGT-Ω sample for the "Understanding the Outputs" page
 
 Put the exported folder at `public/samples/vggt-omega/`. When `manifest.json` is there, the page
-loads it automatically and the "PLACEHOLDER DATA" banner turns into "REAL VGGT-Ω OUTPUT".
+loads it automatically and the "Teaching scene" banner turns into "REAL VGGT-Ω OUTPUT".
 
 Create it with `scripts/export_vggt_omega_sample.py` (3–6 images is ideal):
 

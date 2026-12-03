@@ -48,7 +48,7 @@ export const routes: readonly RouteMeta[] = [
     label: '3D Reconstruction Lab',
     shortLabel: '3D Lab',
     title: '3D Reconstruction Lab · VGGT-Ω Explorer',
-    description: 'The planned workspace for inspecting real reconstructions.',
+    description: 'Real VGGT-Ω reconstructions of three rooms to orbit, filter, and replay.',
     icon: Cuboid,
   },
   {

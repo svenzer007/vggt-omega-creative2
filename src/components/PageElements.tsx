@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight, Construction, LoaderCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, LoaderCircle, Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -94,30 +94,6 @@ export function ResearchFigure({
       <div className="figure-canvas">{children}</div>
       <figcaption><strong>{title}</strong><span>{caption}</span></figcaption>
     </figure>
-  );
-}
-
-export function PlaceholderPanel({
-  title,
-  description,
-  items,
-  children,
-}: {
-  title: string;
-  description: string;
-  items: readonly string[];
-  children?: ReactNode;
-}) {
-  return (
-    <div className="placeholder-panel">
-      <div className="placeholder-visual">{children ?? <Construction size={42} aria-hidden="true" />}</div>
-      <div className="placeholder-copy">
-        <span className="planned-badge"><Construction size={13} aria-hidden="true" /> Planned interactive</span>
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
-      </div>
-    </div>
   );
 }
 

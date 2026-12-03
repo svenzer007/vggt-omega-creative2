@@ -12,7 +12,7 @@ const FRAGMENTS: Fragment[] = [
   { name: 'Rover', tone: 'green', walls: [[{ x: 90, y: 200 }, { x: 310, y: 200 }], [{ x: 310, y: 50 }, { x: 310, y: 200 }], [{ x: 240, y: 150 }, { x: 310, y: 150 }]], robot: { x: 260, y: 178 } },
 ];
 const SCRAMBLE = [{ dx: 28, dy: -8, a: 0.22 }, { dx: -30, dy: 10, a: -0.28 }, { dx: 24, dy: 12, a: 0.3 }];
-const CENTRE: Pt = { x: 200, y: 125 };
+const CENTER: Pt = { x: 200, y: 125 };
 
 export function FleetScene({ expanded }: SceneProps) {
   const [aligned, setAligned] = useState(false);
@@ -35,8 +35,8 @@ export function FleetScene({ expanded }: SceneProps) {
   function place(p: Pt, i: number): Pt {
     const s = offsets[i];
     const a = s.a * (1 - k);
-    const v = { x: p.x - CENTRE.x, y: p.y - CENTRE.y };
-    return { x: CENTRE.x + v.x * Math.cos(a) - v.y * Math.sin(a) + s.dx * (1 - k), y: CENTRE.y + v.x * Math.sin(a) + v.y * Math.cos(a) + s.dy * (1 - k) };
+    const v = { x: p.x - CENTER.x, y: p.y - CENTER.y };
+    return { x: CENTER.x + v.x * Math.cos(a) - v.y * Math.sin(a) + s.dx * (1 - k), y: CENTER.y + v.x * Math.sin(a) + v.y * Math.cos(a) + s.dy * (1 - k) };
   }
   const dots = (a: Pt, b: Pt): Pt[] => {
     const n = Math.max(2, Math.ceil(dist(a, b) / 9));
@@ -45,7 +45,7 @@ export function FleetScene({ expanded }: SceneProps) {
 
   return (
     <MiniFrame
-      label="Merging maps from a drone, a quadruped and a rover"
+      label="Merging maps from a drone, a quadruped, and a rover"
       hint="Each robot mapped part of the building in its own frame. Run one joint pass to put every camera in one shared frame; drag a map to scramble it again."
       svgRef={ref}
       handlers={handlers}
@@ -155,7 +155,7 @@ export function DatasetsScene({ expanded }: SceneProps) {
   return (
     <MiniFrame
       label="Adding 3D labels to a 2D robot dataset"
-      hint="Drag the slider to annotate episodes offline. Click an episode to flip between colour and predicted depth."
+      hint="Drag the slider to annotate episodes offline. Click an episode to flip between color and predicted depth."
       svgRef={ref}
       handlers={handlers}
       cursor="pointer"
@@ -163,7 +163,7 @@ export function DatasetsScene({ expanded }: SceneProps) {
       controls={(
         <>
           <Slider label="Annotate" min={0} max={12} step={1} value={progress} onChange={setProgress} format={(v) => `${v}/12`} />
-          {expanded && <Segmented label="Show" options={[['rgb', 'Colour'], ['depth', 'Depth'], ['both', 'Both']] as const} value={layer} onChange={setLayer} />}
+          {expanded && <Segmented label="Show" options={[['rgb', 'Color'], ['depth', 'Depth'], ['both', 'Both']] as const} value={layer} onChange={setLayer} />}
         </>
       )}
     >
